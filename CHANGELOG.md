@@ -7,6 +7,8 @@ issue or a commit message. Numbering continues across releases. A major version
 
 ## Unreleased
 
+- **[109]** The git hooks in `.githooks/` now start with `#!/usr/bin/env bash` instead of `#!/bin/bash`. NixOS has no `/bin/bash`, so on a NixOS machine git refused every commit and push with "cannot exec '.githooks/pre-commit': No such file or directory". `/usr/bin/env bash` finds bash wherever it is installed, so nothing changes on other Linux systems, WSL or Git Bash.
+
 - **[108]** The contributor notes in README.md and CLAUDE.md now say which development setup to use. On a native Linux machine, WSL does not apply: use the normal `git`, and install Docker, `jq` and `bash` on the machine itself so the pre-push hook runs both halves of the test suite. On Windows nothing changes: Docker runs inside WSL, and `git`, including `git push`, is run from WSL. Documentation only.
 
 ## StreamerBot 2.4.4 (2026-11-26)
