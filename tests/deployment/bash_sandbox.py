@@ -77,7 +77,7 @@ class BashSandbox:
 
     def shim(self, name: str, body: str) -> Path:
         executable = self.bin / name
-        executable.write_text("#!/bin/bash\nset -eu\n" + body + "\n", encoding="utf-8")
+        executable.write_text("#!/usr/bin/env bash\nset -eu\n" + body + "\n", encoding="utf-8")
         executable.chmod(0o755)
         return executable
 

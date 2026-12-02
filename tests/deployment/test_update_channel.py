@@ -9,6 +9,7 @@ answering those would only test the stub.
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import tempfile
@@ -51,12 +52,22 @@ class UpdateChannelTests(unittest.TestCase):
     def publish_stable(self, commit: str) -> None:
         self.git(self.server, "push", "-q", "origin", f"{commit}:refs/heads/stable")
 
+    @staticmethod
+    def minimal_path() -> str:
+        # The usual system directories, plus wherever git and bash really are:
+        # NixOS keeps them (and coreutils) outside /usr/bin and /bin.
+        dirs = ["/usr/bin", "/bin", "/usr/local/bin"]
+        for tool in (shutil.which("git"), find_bash()):
+            if tool and os.path.dirname(tool) not in dirs:
+                dirs.append(os.path.dirname(tool))
+        return os.pathsep.join(dirs)
+
     def shell(self, script: str, **env: str) -> subprocess.CompletedProcess[str]:
         prelude = f'SCRIPT_DIR="{self.server}"\n. "{ROOT / "update_channel.sh"}"\n'
         return subprocess.run(
             [find_bash(), "-c", prelude + script],
             cwd=self.server, capture_output=True, text=True, timeout=60,
-            env={"PATH": "/usr/bin:/bin:/usr/local/bin", **env},
+            env={"PATH": self.minimal_path(), **env},
         )
 
     def out(self, script: str, **env: str) -> str:

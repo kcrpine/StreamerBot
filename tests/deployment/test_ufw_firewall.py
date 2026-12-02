@@ -26,7 +26,7 @@ UFW_FUNCTIONS = [
     "ufw_sync_portal_ports",
 ]
 
-STUB = r"""#!/bin/bash
+STUB = r"""#!/usr/bin/env bash
 # Rules live one per line in $UFW_RULES as: port|comment
 state="${UFW_STATE:-active}"
 case "$1" in

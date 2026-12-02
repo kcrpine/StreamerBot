@@ -29,7 +29,7 @@ class UpdateRuntimeTests(unittest.TestCase):
         functions = functions[: functions.index("# Execute main in memory")]
         harness = self.sandbox.root / "update-main-harness.sh"
         harness.write_text(
-            "#!/bin/bash\n"
+            "#!/usr/bin/env bash\n"
             "set -u\n"
             f'SCRIPT_DIR="{self.sandbox.root}"\n'
             f'LOCK_FILE="{self.sandbox.root / "update.lock"}"\n'
@@ -53,7 +53,7 @@ class UpdateRuntimeTests(unittest.TestCase):
         lock_function = lock_function[: lock_function.index("# Colors")]
         harness = self.sandbox.root / "update-lock-harness.sh"
         harness.write_text(
-            "#!/bin/bash\n"
+            "#!/usr/bin/env bash\n"
             f'UPDATE_LOCK_FILE="{self.sandbox.root / "update.lock"}"\n'
             + lock_function
             + "\nacquire_update_lock || exit $?\n"

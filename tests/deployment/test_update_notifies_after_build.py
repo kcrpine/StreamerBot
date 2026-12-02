@@ -48,7 +48,7 @@ exit 0
         function = function[: function.index("\n}\n") + 3]
         script = self.sandbox.root / "rebuild-harness.sh"
         script.write_text(
-            "#!/bin/bash\n"
+            "#!/usr/bin/env bash\n"
             f'BOTS_ROOT="{self.bots}"\n'
             "BOT_IMAGE=streamerbot\nIMAGE_BUILD_ARGS=()\n"
             "create_shared_youtube_service() { :; }\n"

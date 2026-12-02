@@ -68,7 +68,7 @@ exit 0
         script.chmod(0o755)
         update = self.sandbox.root / "update.sh"
         update.write_text(
-            "#!/bin/bash\n"
+            "#!/usr/bin/env bash\n"
             'echo "update AUTO_UPDATE=${AUTO_UPDATE:-}" >> "$TEST_TRACE"\n'
             'exit "${TEST_UPDATE_EXIT:-0}"\n',
             encoding="utf-8",
@@ -83,7 +83,7 @@ exit 0
         functions = functions[: functions.index("while true; do")]
         script = self.sandbox.root / "backoff-harness.sh"
         script.write_text(
-            "#!/bin/bash\n"
+            "#!/usr/bin/env bash\n"
             "RECOVERY_BACKOFFS=(20 40 80 160 300)\n"
             "RECOVERY_FAILURES=0\nNEXT_RECOVERY_AT=0\n"
             + functions
