@@ -7,6 +7,8 @@ issue or a commit message. Numbering continues across releases. A major version
 
 ## Unreleased
 
+## StreamerBot 2.4.5 (2026-12-02)
+
 - **[110]** The deployment tests now pass on NixOS. 22 of the 223 failed there, and the pre-push hook refused every push, although nothing was wrong with the scripts under test. The stub commands and harness scripts the tests write started with `#!/bin/bash`, which NixOS does not have, so they now start with `#!/usr/bin/env bash`. `test_update_channel.py` ran its scripts with `PATH` set to `/usr/bin:/bin:/usr/local/bin` only, where NixOS has no `git` or coreutils, so it now adds the directories that `git` and `bash` are really in. Checked on NixOS: all 223 pass, 4 skipped, the same as on a normal Linux layout.
 
 - **[109]** The git hooks in `.githooks/` now start with `#!/usr/bin/env bash` instead of `#!/bin/bash`. NixOS has no `/bin/bash`, so on a NixOS machine git refused every commit and push with "cannot exec '.githooks/pre-commit': No such file or directory". `/usr/bin/env bash` finds bash wherever it is installed, so nothing changes on other Linux systems, WSL or Git Bash.
