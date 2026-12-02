@@ -56,7 +56,13 @@ still push; only a real failure stops one. Bypass with `git push --no-verify`.
 
 A Windows host can run the deployment half only where `bash` and `jq` are on PATH, such as Git Bash.
 
-### Docker lives in WSL on this Windows host
+### Which setup applies: native Linux or Windows
+
+**On a native Linux machine, ignore everything about WSL below.** There is no WSL layer and no "push from WSL" rule: use the system `git` directly, and install Docker on the Linux machine itself (Docker Engine from your distro or docs.docker.com; add your user to the `docker` group so no `sudo` is needed). Also install `jq` and `bash`, so `.githooks/pre-push` runs both halves for real. Then build the `streamerbot:test` image (see "Building the image") and run the commands above as written.
+
+**On Windows, keep the WSL setup exactly as described next**: Docker runs inside WSL, git is run from WSL, and pushes go from WSL so the hook actually tests something.
+
+### Docker lives in WSL on a Windows host
 
 There is no Docker on the Windows side: `docker` is on neither the Git Bash nor the PowerShell
 PATH, and Docker Desktop is not installed. The engine runs natively inside WSL — Ubuntu 24.04,

@@ -7,6 +7,8 @@ issue or a commit message. Numbering continues across releases. A major version
 
 ## Unreleased
 
+- **[108]** The contributor notes in README.md and CLAUDE.md now say which development setup to use. On a native Linux machine, WSL does not apply: use the normal `git`, and install Docker, `jq` and `bash` on the machine itself so the pre-push hook runs both halves of the test suite. On Windows nothing changes: Docker runs inside WSL, and `git`, including `git push`, is run from WSL. Documentation only.
+
 ## StreamerBot 2.4.4 (2026-11-26)
 
 - **[107]** Apple Music downloads no longer fail with "That track needs a decryption device file the bot does not have." After [104], gamdl 4.1.1 signed in and then stopped at every track with "Widevine backend not installed; install gamdl[widevine]". gamdl 3.8.5 always included its Widevine decryption library, but gamdl 4 makes it an optional add-on. requirements.txt now installs , which adds pywidevine, and gamdl uses the default device it ships with, so no device file has to be supplied. Checked in a throwaway container: with the add-on, gamdl 4.1.1 builds its decryption module from that default device, the step that failed on danielBot. A real download through it is not verified yet.

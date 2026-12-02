@@ -354,8 +354,12 @@ the hooks simply print their reminder, so a fresh clone still works.
 
 ## Running the tests
 
-The suite cannot run on a Windows host: it needs the TeamTalk SDK and libmpv, and
-neither is in the repository. Run it in the image instead:
+**Where to develop depends on your machine:**
+
+- **Native Linux:** you do not need WSL at all. Use your normal `git`, and install Docker (plus `jq` and `bash`) directly on the Linux machine.
+- **Windows:** use WSL. Install Docker inside WSL, and run `git` (including `git push`) from WSL, so the pre-push hook can actually run the tests. See [CLAUDE.md](CLAUDE.md) for the details.
+
+The suite cannot run directly on a Windows host: it needs the TeamTalk SDK and libmpv, and neither is in the repository. Run it in the image instead:
 
 ```bash
 docker run --rm -v "$PWD:/work" -w /work --entrypoint bash streamerbot:test -c 'python -m unittest discover -s . -p "test_*.py"'
